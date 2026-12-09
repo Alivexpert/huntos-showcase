@@ -44,6 +44,7 @@ sequenceDiagram
 | **Reasoning Bank** | Every decision with rationale and confidence | SQLite + JSON trace files. |
 | **A2A log** | Every agent-to-agent message (typed envelope) | JSONL, append-only. |
 | **Cost log** | Tokens, cache reads and writes, dollars per agent | Powers the cost dashboard. |
+| **Insights** | Funnel vs. benchmarks, read-only SQL chat agent, email stage suggestions | Read-only by construction; see decisions 11–12. |
 
 ## Storage — all local
 
@@ -62,8 +63,9 @@ sequenceDiagram
 |---|---|---|
 | Job text, resume text, writing preferences | LLM API (scoring / writing) | API keys, unrelated files |
 | Role + location search terms | Job aggregator API | Resume, personal details |
+| Application statuses, stages, agent rationales (chat questions only; notes blanked) | LLM API | Preferences, salary floor, free-text notes, email content |
 
 ## Dashboard
 
 React + Vite single-page app on localhost: Job queue (review loop), Applications, Agent monitor, A2A flow,
-Reasoning Bank, Memory layers, Ontology graph (vis-network), Cost dashboard, Preferences.
+Reasoning Bank, Memory layers, Ontology graph (vis-network), Insights (funnel, chat, email suggestions), Cost dashboard, Preferences.

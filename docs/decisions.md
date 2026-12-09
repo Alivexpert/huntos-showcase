@@ -57,3 +57,18 @@ and every call logs cache reads and writes so the saving is measured, not assume
 **Decision:** The docs separate what runs today from what is designed (LangGraph orchestration, Neo4j graph
 store, confidence tiers, outcome-driven recalibration).
 **Why:** Architecture diagrams that don't match the code mislead the next engineer, and the next interviewer.
+
+### 11. An analytics agent that can only read
+**Decision:** The "ask your data" chat gets exactly one tool: run a single SELECT. A SQLite authorizer on a
+read-only connection allow-lists tables and blanks free-text columns (recruiter notes, salary talk).
+**Why:** An LLM with database access is only as safe as its tool. Enforcing the limits in the database layer,
+not the prompt, means a confused or manipulated model still can't write data or read private notes.
+**Trade-off:** Some questions need two or three queries instead of one clever one; capped at six tool turns.
+
+### 12. Stage detection without sending email anywhere
+**Decision:** Read hiring emails over read-only IMAP and classify them with local rules. Store only subject /
+sender / date, and turn each detection into a suggestion the user accepts.
+**Why:** Inbox content is among the most sensitive data a person has. Rules cover the common ATS phrasings well,
+and "Viewed" is recorded only when a system actually signals it, never guessed.
+**Revisit when:** Rule recall proves too low. The next step is Gmail's read-only OAuth scope, with a small model only
+for ambiguous messages, as an explicit opt-in.

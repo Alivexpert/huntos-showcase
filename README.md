@@ -22,6 +22,7 @@
 | **Gates** | Nothing is sent automatically. You review each package, approve or skip, and submit it yourself. |
 | **Tracks** | Draft → Sent → Interview → Offer, with follow-up reminders and a full timeline per application. |
 | **Explains** | Every agent decision is stored in a Reasoning Bank, and every agent-to-agent message in a typed A2A log. |
+| **Analyses** | An Insights page compares your funnel (applied → screen → interview round → offer) to cited market benchmarks. You can ask questions of your own data in plain English; Claude answers with **read-only** SQL and shows the queries it ran. |
 
 ## How it works
 
@@ -50,6 +51,14 @@ plus search queries (role and location only) to the job API. More in [docs/archi
 | ![Reasoning bank](images/04-reasoning-bank.png) **Reasoning Bank.** An audit trail of every agent decision with confidence. | ![Agent monitor](images/05-agent-monitor.png) **Agent monitor.** Who talked to whom, what was decided, in what order. |
 | ![Tailored resume](images/02-job-queue-resume.png) **Tailored resume.** A preview before approval. | ![Cost dashboard](images/07-costs.png) **Costs.** Token spend and prompt-cache savings per agent. |
 
+### Insights
+
+![Insights: funnel vs market](images/09-insights.png)
+**Funnel vs. market.** Your conversion at each stage next to published benchmarks, each with its source.
+
+![Ask your data](images/11-ask-your-data.png)
+**Ask your data.** Plain-English questions answered from your own records. Every answer lists the read-only queries behind it.
+
 A2A message flow: [images/06-a2a-flow.png](images/06-a2a-flow.png)
 
 ## Engineering highlights
@@ -68,6 +77,10 @@ A2A message flow: [images/06-a2a-flow.png](images/06-a2a-flow.png)
   → [snippets/reasoning_trace.py](snippets/reasoning_trace.py)
 - **Cost-aware.** The static prompt prefix (rules + resume) is cached, so each job pays only for its own text.
   A full run costs cents, and every call is logged with cache-read and cache-write tokens.
+- **Safe analytics agent.** The chat's only tool is a SQL runner behind a SQLite authorizer: read-only connection,
+  allow-listed tables, free-text notes blanked before anything leaves the machine. Writes, PRAGMA and ATTACH are rejected and tested. → [snippets/sql_guard.py](snippets/sql_guard.py)
+- **Local-first stage detection.** Hiring emails are read over read-only IMAP and classified by local rules. No email
+  text goes to any API, and each detected stage is a suggestion the user accepts.
 - **Human gate as architecture.** The system prepares; the person decides. There is no code path that submits an
   application or messages a recruiter.
 
@@ -94,7 +107,7 @@ I keep this honest because it's the first thing a good interviewer asks.
 | Sonnet for scoring and writing | Haiku for cheaper scoring |
 | Human approve / skip on every package | Confidence tiers ("ready to send" vs "review required") |
 | Outcomes and reasoning *captured* | Outcomes *fed back* to recalibrate the Matcher |
-| — | **Insights dashboard:** funnel vs. market benchmarks, ask-your-data chat, employer intel |
+| Insights: funnel vs. benchmarks, ask-your-data chat, email stage suggestions | Employer intel (news / hiring signals for companies in the pipeline) |
 
 ## About
 
