@@ -2,6 +2,12 @@
 
 **A local-first, multi-agent AI system that finds, scores and tailors job applications, and never submits one without a human.**
 
+### ▶ [Try the interactive demo](https://alivexpert.github.io/huntos-showcase/demo/): runs in your browser, nothing to install
+
+> The demo is the real dashboard UI loaded with a fictional persona's data. Click around, approve jobs, log
+> interview stages, and ask the analytics chat questions (recorded answers). Changes stay in your browser tab.
+> Live AI calls and job search run only in the local app.
+
 <!-- hero.gif: 20-second walkthrough (Why? → Tailored resume → Approve → Applications) -->
 ![HuntOS job queue with matcher rationale](images/01-job-queue-why.png)
 

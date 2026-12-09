@@ -1,0 +1,1 @@
+{"id": "rb-6815c0e6", "agent": "writer", "decision_type": "generate", "input_ref": "f23897288cd68e52", "rationale": "Led with RAG and the LLM triage result; kept every claim from the resume. | accepted 3/6 rewrites", "confidence": 0.84, "outcome": "", "timestamp": "2026-11-17T16:01:22"}

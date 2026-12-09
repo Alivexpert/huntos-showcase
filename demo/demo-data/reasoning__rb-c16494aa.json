@@ -1,0 +1,1 @@
+{"id": "rb-c16494aa", "agent": "matcher", "decision_type": "skip", "input_ref": "2d79a198efca8061", "rationale": "Similarity 0.25 · LLM fit 0.32. Role centres on Spark, Scala, Airflow, which the resume does not show. Below the 0.35 threshold — skipped.", "confidence": 0.29, "outcome": "", "timestamp": "2026-12-05T16:00:51"}

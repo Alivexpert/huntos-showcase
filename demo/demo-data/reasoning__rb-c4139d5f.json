@@ -1,0 +1,1 @@
+{"id": "rb-c4139d5f", "agent": "matcher", "decision_type": "skip", "input_ref": "f5493fd49bafab1a", "rationale": "Similarity 0.28 · LLM fit 0.33. Role centres on PhD, Model training, CUDA, which the resume does not show. Below the 0.35 threshold — skipped.", "confidence": 0.31, "outcome": "", "timestamp": "2026-12-05T16:00:42"}
