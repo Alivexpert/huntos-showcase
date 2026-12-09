@@ -26,7 +26,7 @@
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[JSearch API] --> B[Dedup]
     B --> C[Matcher<br/>embeddings 40% + LLM 60%]
     C -->|score ≥ threshold| D[Writer<br/>proposes edits]
@@ -73,10 +73,9 @@ A2A message flow: [images/06-a2a-flow.png](images/06-a2a-flow.png)
 
 ## Tech stack
 
-**Backend:** Python 3.12 · FastAPI · asyncio · APScheduler · Pydantic v2 · Anthropic Claude (Sonnet) · ChromaDB
-(local embeddings) · SQLite · python-docx
-**Frontend:** React 18 · Vite · Tailwind CSS · vis-network
-**Quality:** pytest with synthetic fixtures only. No real personal data in tests.
+- **Backend:** Python 3.12 · FastAPI · asyncio · APScheduler · Pydantic v2 · Anthropic Claude (Sonnet) · ChromaDB (local embeddings) · SQLite · python-docx
+- **Frontend:** React 18 · Vite · Tailwind CSS · vis-network
+- **Quality:** pytest with synthetic fixtures only. No real personal data in tests.
 
 ## Design decisions
 
